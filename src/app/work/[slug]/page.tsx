@@ -42,20 +42,20 @@ export default async function CaseStudyPage({ params }: Props) {
   const offer = offers.find((o) => o.slug === study.offer)!;
   return (
     <div className="container-page py-16">
-      <p className="eyebrow">Case study</p>
-      <h1 className="mt-3 max-w-[22ch] text-3xl font-semibold">{study.title}</h1>
-      <Para text={study.summary} className="mt-6 max-w-prose text-lg text-muted" />
+      <p className="rise font-mono text-sm text-muted">Case study</p>
+      <h1 className="rise mt-3 max-w-[20ch] text-4xl font-semibold">{study.title}</h1>
+      <Para text={study.summary} className="rise mt-6 max-w-prose text-lg text-muted" />
 
-      <div className="mt-14 max-w-prose space-y-14">
+      <div className="mt-16 space-y-10">
         {study.blocks.map((block) => (
           <BlockSection key={block.heading} block={block} />
         ))}
 
         <section aria-label="Screens">
-          <ul className="space-y-4">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {study.media.map((m) =>
               typeof m === "string" ? (
-                <li key={m} className="rounded border border-line bg-surface px-5 py-8 text-sm">
+                <li key={m} className="hatch flex aspect-video items-center rounded border border-line bg-surface p-5 text-sm">
                   <Copy text={m} />
                 </li>
               ) : (

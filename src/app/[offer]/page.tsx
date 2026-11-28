@@ -27,10 +27,25 @@ export default async function OfferPage({ params }: Props) {
   const study = caseStudies.find((c) => c.slug === offer.caseStudy)!;
   return (
     <div className="container-page py-16">
-      <h1 className="max-w-[20ch] text-3xl font-semibold">{p.heading}</h1>
-      <Para text={p.lead} className="mt-6 max-w-prose text-lg text-muted" />
+      <div className="grid items-end gap-x-12 gap-y-8 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <h1 className="rise max-w-[18ch] text-4xl font-semibold">{p.heading}</h1>
+          <Para text={p.lead} className="rise mt-6 max-w-prose text-lg text-muted" />
+        </div>
+        {/* The two figures a buyer looks for first, set apart from the prose. */}
+        <dl className="rise grid grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line lg:col-span-4 lg:grid-cols-1">
+          <div className="bg-tint p-5">
+            <dt className="text-sm text-muted">Price</dt>
+            <dd className="mt-1 font-mono text-lg">{offer.price}</dd>
+          </div>
+          <div className="bg-surface p-5">
+            <dt className="text-sm text-muted">Duration</dt>
+            <dd className="mt-1 font-mono text-lg">{offer.duration}</dd>
+          </div>
+        </dl>
+      </div>
 
-      <div className="mt-14 max-w-prose space-y-14">
+      <div className="mt-16 space-y-10">
         <Section title="Who it is for">
           <Bullets items={p.audience} />
         </Section>
@@ -78,9 +93,9 @@ export default async function OfferPage({ params }: Props) {
         </Section>
 
         <Section title="Common questions">
-          <div className="mt-4 border-t border-line">
+          <div>
             {p.questions.map(({ q, a }) => (
-              <details key={q} className="border-b border-line py-4">
+              <details key={q} className="faq border-b border-line py-4 first:pt-0">
                 <summary className="cursor-pointer font-semibold">{q}</summary>
                 <Para text={a} className="mt-3" />
               </details>
@@ -89,9 +104,7 @@ export default async function OfferPage({ params }: Props) {
         </Section>
 
         <Section title="Next step">
-          <div className="mt-6">
-            <BookButton label={p.cta} />
-          </div>
+          <BookButton label={p.cta} />
         </Section>
       </div>
     </div>

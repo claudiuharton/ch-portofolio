@@ -38,11 +38,13 @@ export function Para({ text, className = "mt-4" }: { text: string; className?: s
   );
 }
 
-export function Section({ title, children }: { title: string; children: React.ReactNode }) {
+// A section laid out like a row of a specification sheet: its heading in a narrow
+// left column, its content beside it. One column on small screens.
+export function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
-    <section>
-      <h2 className="text-2xl font-semibold">{title}</h2>
-      {children}
+    <section id={id} className="grid scroll-mt-8 gap-x-10 gap-y-2 border-t border-line pt-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
+      <h2 className="text-lg font-semibold lg:pt-1">{title}</h2>
+      <div className="max-w-prose [&>:first-child]:mt-0">{children}</div>
     </section>
   );
 }

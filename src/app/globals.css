@@ -11,6 +11,8 @@
   --line: #d6dde8;
   --accent: #2553a5;
   --accent-fg: #ffffff;
+  --tint: #e6edf9;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,6 +24,7 @@
     --line: #2a3445;
     --accent: #9cb8f1;
     --accent-fg: #0d121a;
+    --tint: #172338;
     color-scheme: dark;
   }
 }
@@ -34,6 +37,7 @@
   h2,
   h3 {
     text-wrap: balance;
+    letter-spacing: -0.02em;
   }
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -51,6 +55,107 @@
   .link {
     @apply text-accent underline underline-offset-4 hover:no-underline;
   }
+  /* Diagonal hatching: marks a slot that is waiting for an image. */
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 11px);
+  }
+  /* Entrance on load (hero only): settles upward out of a slight blur. It starts
+     partly visible, so the content is readable even if the animation never runs. */
+  .rise {
+    animation: rise 0.6s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  /* Navigation links: the underline grows from the left. Fast, because it is used often. */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -4px 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms var(--ease-out);
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+  /* Buttons answer a press at once. */
+  .press {
+    transition: transform 160ms var(--ease-out);
+  }
+  .press:hover {
+    transform: translateY(-1px);
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+  /* Cards that lead somewhere lift slightly under the pointer. */
+  .lift {
+    transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out);
+  }
+  .lift:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+  /* A step of the ladder nudges forward, in the direction the staircase climbs. */
+  .step {
+    transition: transform 220ms var(--ease-out);
+  }
+  .step:hover {
+    transform: translateX(6px);
+  }
+  /* Questions: a plus that turns into a cross, and an answer that settles in. */
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "+";
+    flex: none;
+    font-family: var(--font-mono);
+    color: var(--muted);
+    transition: transform 200ms var(--ease-out);
+  }
+  .faq[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .faq[open] > :not(summary) {
+    animation: settle 240ms var(--ease-out) both;
+  }
+  /* The rule above the three process steps. Drawn left to right on scroll where the
+     browser supports it (see below); otherwise it is simply there. */
+  .timeline {
+    position: relative;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--fg);
+    transform-origin: left;
+  }
+  /* Reading progress: a thin accent line across the top of the window. Hidden unless
+     the browser can tie it to the scroll position. */
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 40;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
   /* A note to the owner left in the copy. Shown on previews; a production build refuses them. */
   .placeholder {
     @apply rounded bg-accent px-1 font-mono text-sm text-accent-fg;
@@ -62,6 +167,77 @@
     aspect-ratio: 320 / 132;
     background-color: var(--accent);
     mask: url("/brand/logo.png") center / contain no-repeat;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.3;
+    transform: translateY(14px);
+    filter: blur(5px);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0.25;
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes lift-in {
+  from {
+    opacity: 0.25;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Motion tied to scrolling. It runs only where the browser supports scroll-driven
+   animations and the visitor has not asked for reduced motion; everywhere else the
+   elements are simply in their final place. Each keyframe set only describes the
+   starting state, so nothing depends on the animation to become visible. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Ladder steps walk in from the left, one after another, as the staircase scrolls in. */
+    .scroll-step {
+      animation: step-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    /* Proof cells and other blocks rise into place. */
+    .scroll-rise {
+      animation: lift-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    .timeline::before {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+    .scroll-progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
   }
 }
 

@@ -11,18 +11,18 @@ export const metadata = pageMeta({
 export default function Work() {
   return (
     <div className="container-page py-16">
-      <h1 className="text-3xl font-semibold">Work you can inspect</h1>
-      <ul className="mt-10 max-w-prose border-t border-line">
+      <h1 className="rise text-4xl font-semibold">Work you can inspect</h1>
+      <ul className="mt-12 border-t border-line">
         {caseStudies
           .filter((c) => c.published)
           .map((c) => (
-            <li key={c.slug} className="border-b border-line py-6">
-              <h2 className="text-xl font-semibold">
+            <li key={c.slug} className="grid gap-x-10 gap-y-2 border-b border-line py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+              <h2 className="text-2xl font-semibold">
                 <Link className="link" href={`/work/${c.slug}`}>
                   {c.title}
                 </Link>
               </h2>
-              <p className="mt-2 text-muted">{c.summary}</p>
+              <p className="max-w-prose text-muted">{c.summary}</p>
             </li>
           ))}
       </ul>

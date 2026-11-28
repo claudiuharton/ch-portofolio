@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/config/site";
 import { Footer, Header } from "@/components/chrome";
@@ -8,8 +8,8 @@ import { offers } from "@/content/offers";
 import { checkProductionBuild } from "@/lib/placeholders";
 import "./globals.css";
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 // Placeholders for the owner are allowed on previews, where they show marked. The
 // production build stops here and lists them. Unpublished entries are checked too,
@@ -26,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
+        <div aria-hidden className="scroll-progress" />
         <Header />
         <main>{children}</main>
         <Footer />

@@ -12,7 +12,7 @@ export function Header() {
           {pages
             .filter((p) => p.nav && p.published)
             .map((p) => (
-              <Link key={p.path} href={p.path} className="text-fg no-underline hover:text-accent">
+              <Link key={p.path} href={p.path} className="nav-link text-sm text-fg no-underline">
                 {p.label}
               </Link>
             ))}
@@ -25,7 +25,7 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="border-t border-line">
       <div className="container-page flex flex-wrap items-start justify-between gap-6 py-8">
         <Company />
         <nav aria-label="Footer" className="flex gap-6 text-sm">

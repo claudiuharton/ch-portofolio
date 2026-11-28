@@ -14,6 +14,7 @@ const config = {
       line: "var(--line)",
       accent: "var(--accent)",
       "accent-fg": "var(--accent-fg)",
+      tint: "var(--tint)",
     },
     fontFamily: {
       sans: ["var(--font-sans)", "system-ui", "sans-serif"],
@@ -26,8 +27,10 @@ const config = {
       xl: ["1.375rem", "1.3"],
       "2xl": ["1.75rem", "1.2"],
       "3xl": ["clamp(2rem, 6vw, 3.25rem)", "1.08"],
+      "4xl": ["clamp(2.25rem, 5.4vw, 3.75rem)", "1.04"],
     },
-    borderRadius: { none: "0", DEFAULT: "6px", full: "9999px" },
+    // One shape for the whole site: near-square corners, like a printed document.
+    borderRadius: { none: "0", DEFAULT: "2px", full: "9999px" },
     extend: { maxWidth: { page: "68rem", prose: "40rem" } },
   },
 };
