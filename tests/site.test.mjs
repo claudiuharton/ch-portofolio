@@ -45,6 +45,7 @@ test("AC3: every page has its own title, description, canonical and Open Graph t
     titles.add(title);
     assert.match(h, /<meta name="description" content="[^"]{40,}"/, `${r} description`);
     assert.ok(h.includes(`<link rel="canonical" href="${site.url}${r === "/" ? "" : r}"`), `${r} canonical`);
+    assert.match(h, /<link rel="icon" href="\/icon\.svg/, `${r} favicon`);
     for (const p of ["og:title", "og:description", "og:image"]) assert.ok(h.includes(`property="${p}"`), `${r} ${p}`);
   }
   assert.equal(titles.size, ROUTES.length, "titles must differ per page");
