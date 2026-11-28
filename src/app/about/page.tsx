@@ -1,7 +1,7 @@
-import Image from "next/image";
+import { Para, Section } from "@/components/copy";
+import { Portrait } from "@/components/portrait";
 import { site } from "@/config/site";
 import { pageMeta } from "@/lib/meta";
-import photo from "@/assets/claudiu-harton.png";
 
 export const metadata = pageMeta({
   title: "About · Harton Digital",
@@ -13,32 +13,32 @@ export const metadata = pageMeta({
 export default function About() {
   return (
     <div className="container-page py-16">
-      <h1 className="max-w-[20ch] text-3xl font-semibold">One senior engineer, working in the open.</h1>
-      <div className="mt-10 flex flex-wrap items-start gap-10">
-        <Image src={photo} alt="Claudiu Harton" width={224} height={224} priority className="rounded" />
-        <div className="min-w-0 max-w-prose flex-1 basis-80">
-          <p className="text-lg">
+      <div className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <h1 className="rise max-w-[18ch] text-4xl font-semibold">One senior engineer, working in the open.</h1>
+          <p className="rise mt-6 max-w-prose text-lg text-muted" style={{ "--i": 1 } as React.CSSProperties}>
             Harton Digital is my company. I am Claudiu Harton, a fullstack engineer based in Romania. For ten years I
             have worked inside product teams in European retail and e-commerce, pensions and payments, and industrial
             energy software.
           </p>
+        </div>
+        <div className="lg:col-span-5">
+          <Portrait index={2} />
+        </div>
+      </div>
 
-          <h2 className="mt-10 text-xl font-semibold">What I am strongest at</h2>
-          <p className="mt-4">
-            Payments and marketplaces; sign-in, roles and permissions across several applications; taking a product
-            from nothing to production with tests and a deployment you can trust; using AI coding tools inside a
-            disciplined delivery process, with reviews and security checks on every change.
-          </p>
-
-          <h2 className="mt-10 text-xl font-semibold">How I work</h2>
-          <p className="mt-4">
-            Fixed scope in writing, a fixed price, weekly working software, and plain reporting when something slips.
-          </p>
-
-          <h2 className="mt-10 text-xl font-semibold">Capacity</h2>
-          <p className="mt-4">I take a limited number of engagements. Current availability is shown on each offer page.</p>
-
-          <p className="mt-10 flex flex-wrap gap-6">
+      <div className="mt-20 space-y-12">
+        <Section title="What I am strongest at">
+          <Para text="Payments and marketplaces; sign-in, roles and permissions across several applications; taking a product from nothing to production with tests and a deployment you can trust; using AI coding tools inside a disciplined delivery process, with reviews and security checks on every change." />
+        </Section>
+        <Section title="How I work">
+          <Para text="Fixed scope in writing, a fixed price, weekly working software, and plain reporting when something slips." />
+        </Section>
+        <Section title="Capacity">
+          <Para text="I take a limited number of engagements. Current availability is shown on each offer page." />
+        </Section>
+        <Section title="Elsewhere">
+          <p className="flex flex-wrap gap-6">
             <a className="link" href={site.links.linkedin}>
               LinkedIn
             </a>
@@ -46,7 +46,7 @@ export default function About() {
               GitHub
             </a>
           </p>
-        </div>
+        </Section>
       </div>
     </div>
   );

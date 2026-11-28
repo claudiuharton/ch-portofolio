@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BookButton } from "@/components/book-button";
+import { Portrait } from "@/components/portrait";
 import { caseStudies } from "@/content/case-studies";
 import { offers, type Offer } from "@/content/offers";
 import { pageMeta } from "@/lib/meta";
-import photo from "@/assets/claudiu-harton.png";
 
 export const metadata = pageMeta({
   title: "Harton Digital · Production software at a fixed price",
@@ -66,9 +65,8 @@ export default function Home() {
             <BookButton />
           </div>
         </div>
-        <div className="rise relative mx-auto w-full max-w-xs lg:col-span-5 lg:max-w-sm" style={{ "--i": 3 } as React.CSSProperties}>
-          <div aria-hidden className="absolute -bottom-4 -right-4 left-8 top-8 rounded border border-accent" />
-          <Image src={photo} alt="Claudiu Harton" priority sizes="(min-width: 1024px) 24rem, 20rem" className="relative aspect-[4/5] w-full rounded object-cover" />
+        <div className="lg:col-span-5">
+          <Portrait index={3} />
         </div>
       </section>
 

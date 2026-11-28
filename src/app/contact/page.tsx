@@ -13,7 +13,7 @@ export const metadata = pageMeta({
 export default function Contact() {
   return (
     <div className="container-page py-16">
-      <h1 className="text-3xl font-semibold">Talk about an audit</h1>
+      <h1 className="rise text-4xl font-semibold">Talk about an audit</h1>
       <p className="mt-6 max-w-prose text-lg text-muted">
         Book a 30-minute call. Tell me what the product is and what worries you about it. If an audit is not the right
         step, I will say so.
@@ -23,19 +23,25 @@ export default function Contact() {
           <BookButton />
         </div>
       )}
-      <dl className="mt-10 grid max-w-prose gap-y-4 sm:grid-cols-[8rem_1fr]">
-        <dt className="eyebrow">Email</dt>
-        <dd className="select-all font-mono">{site.email}</dd>
-        <dt className="eyebrow">LinkedIn</dt>
-        <dd>
-          <a className="link" href={site.links.linkedin}>
-            Claudiu Harton
-          </a>
-        </dd>
-        <dt className="eyebrow">Company</dt>
-        <dd>
-          <Company />
-        </dd>
+      <dl className="mt-12 max-w-prose border-t border-line">
+        <div className="grid gap-x-8 gap-y-1 border-b border-line py-5 sm:grid-cols-[8rem_1fr]">
+          <dt className="text-sm text-muted">Email</dt>
+          <dd className="select-all font-mono">{site.email}</dd>
+        </div>
+        <div className="grid gap-x-8 gap-y-1 border-b border-line py-5 sm:grid-cols-[8rem_1fr]">
+          <dt className="text-sm text-muted">LinkedIn</dt>
+          <dd>
+            <a className="link" href={site.links.linkedin}>
+              Claudiu Harton
+            </a>
+          </dd>
+        </div>
+        <div className="grid gap-x-8 gap-y-1 border-b border-line py-5 sm:grid-cols-[8rem_1fr]">
+          <dt className="text-sm text-muted">Company</dt>
+          <dd>
+            <Company />
+          </dd>
+        </div>
       </dl>
     </div>
   );
