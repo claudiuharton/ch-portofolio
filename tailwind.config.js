@@ -1,9 +1,35 @@
+// Design tokens. Colours live as CSS variables in src/app/globals.css (light and dark);
+// type, spacing and radii are defined here and nowhere else.
 /** @type {import('tailwindcss').Config} */
-export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
-  darkMode: "class",
+const config = {
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
-    extend: {},
+    colors: {
+      transparent: "transparent",
+      current: "currentColor",
+      bg: "var(--bg)",
+      surface: "var(--surface)",
+      fg: "var(--fg)",
+      muted: "var(--muted)",
+      line: "var(--line)",
+      accent: "var(--accent)",
+      "accent-fg": "var(--accent-fg)",
+    },
+    fontFamily: {
+      sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+    },
+    fontSize: {
+      sm: ["0.875rem", "1.5"],
+      base: ["1rem", "1.6"],
+      lg: ["1.125rem", "1.55"],
+      xl: ["1.375rem", "1.3"],
+      "2xl": ["1.75rem", "1.2"],
+      "3xl": ["clamp(2rem, 6vw, 3.25rem)", "1.08"],
+    },
+    borderRadius: { none: "0", DEFAULT: "6px", full: "9999px" },
+    extend: { maxWidth: { page: "68rem", prose: "40rem" } },
   },
-  plugins: [],
 };
+
+export default config;

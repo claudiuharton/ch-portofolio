@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour tokens. The accent is the blue of the logo. */
+:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --fg: #121a27;
+  --muted: #4a586c;
+  --line: #d6dde8;
+  --accent: #2553a5;
+  --accent-fg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d121a;
+    --surface: #151c27;
+    --fg: #e7ecf4;
+    --muted: #a2aec1;
+    --line: #2a3445;
+    --accent: #9cb8f1;
+    --accent-fg: #0d121a;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-base text-fg antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-sm uppercase tracking-wider text-muted;
+  }
+  .link {
+    @apply text-accent underline underline-offset-4 hover:no-underline;
+  }
+  /* The logo is a single-colour PNG, used as a mask so it takes the theme's accent. */
+  .logo {
+    display: block;
+    width: 160px;
+    aspect-ratio: 320 / 132;
+    background-color: var(--accent);
+    mask: url("/brand/logo.png") center / contain no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
