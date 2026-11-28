@@ -67,7 +67,7 @@ export const caseStudies: CaseStudy[] = [
         heading: "How it was built",
         items: [
           "Four roles: customer, mechanic, admin and finance. Refund approval belongs to finance alone. Payment is captured by the mechanic who finishes the job or by finance, so no admin account can move money.",
-          "Every staff action is written to an audit log that the database refuses to edit or delete.",
+          "Staff actions that change data are written to an audit log that the database refuses to edit or delete.",
           "Two-factor sign-in, and data export and erasure for privacy requests.",
           "Job status can only move along allowed transitions. Rules about money are enforced in the database as well as in the code.",
           "A staging and a production environment, a release check before every production deploy, a rollback procedure and nightly backups.",
@@ -81,7 +81,7 @@ export const caseStudies: CaseStudy[] = [
           "29 data models",
           "69 database migrations",
           "12 scheduled jobs",
-          "About 150 recorded architecture decisions",
+          "About 160 recorded architecture decisions",
           "Built on Next.js, TypeScript, Postgres and Stripe Connect",
         ],
       },
@@ -121,16 +121,17 @@ export const caseStudies: CaseStudy[] = [
         heading: "What was built",
         note: "[CHECK: confirm this list.]",
         items: [
-          "A sign-in provider that every app uses. People sign in with a code sent by email. Admins also use a one-time code from an authenticator app.",
+          "A sign-in provider that every staff-facing app uses. People sign in with a code sent by email. Admins also use a one-time code from an authenticator app.",
           "Access is granted per person and per app. There is no open sign-up.",
-          "A recruitment pipeline for applicants, with a public site where they apply.",
+          "A recruitment pipeline for applicants, with a public application form.",
           "A coaching programme app.",
           "Weekly meetings: a landing page, check-in at the door and feedback.",
           "Event registrations with a staff dashboard.",
           "A link shortener with QR codes and visit statistics.",
-          "A message gateway that queues SMS and email for all the apps.",
+          "A message gateway that queues SMS and email for the apps.",
           "A portal that shows each person the apps they may open and their notifications.",
           "A video library by level, with a record of who watched what.",
+          "A first version of an app for volunteer work.",
         ],
       },
       {
@@ -138,14 +139,14 @@ export const caseStudies: CaseStudy[] = [
         items: [
           "The sign-in provider follows the OpenID Connect standard, so a new app is connected by configuration.",
           "One client module is copied into each app and pinned by a checksum test, so sign-in behaves the same everywhere.",
-          "Each app is small, has its own repository and its own release pipeline, and was delivered against a written spec with testable requirements.",
+          "Each app is small and has its own repository. New work is delivered against a written spec with testable requirements.",
           "Every app has a knowledge note that says where things are, how the apps talk to each other and what must not be broken.",
         ],
       },
       {
         heading: "Facts",
         note: "[CHECK: refresh these figures before launch.]",
-        items: ["1 sign-in provider, 8 apps connected to it", "10 apps in production", "Hosted on Vercel, built with Next.js and TypeScript"],
+        items: ["1 sign-in provider, 8 apps connected to it", "10 apps in production", "Built with TypeScript, mostly Next.js on Vercel; the message gateway runs on its own server"],
       },
     ],
     media: [
@@ -199,7 +200,7 @@ export const caseStudies: CaseStudy[] = [
         heading: "Facts",
         note: "[CHECK: refresh these figures before launch.]",
         items: [
-          "6 document sources",
+          "5 document sources and bank feeds",
           "3 scheduled jobs: daily collection, a 15-minute catch-up and the monthly package",
           "Built with Next.js and TypeScript on Cloudflare Workers, with Postgres",
           "In daily use by the company that built it",
@@ -247,9 +248,9 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "What keeps it honest",
         items: [
-          "Each repository has a knowledge note: where things are, the main flows, what must not be broken, and the commit it was checked against.",
+          "Each main repository has a knowledge note: where things are, the main flows, what must not be broken, and the commit it was checked against.",
           "Failures are reported as they happened. A step that was skipped is reported as skipped.",
-          "I read every change before it ships.",
+          "I review the report of every change, and the pipeline stops for a person when a check stays red.",
         ],
       },
       {

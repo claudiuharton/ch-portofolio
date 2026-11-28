@@ -233,7 +233,7 @@ export const offers: Offer[] = [
             "Provider onboarding by invitation, with vetting steps and payouts through Stripe Connect. [CHECK: confirm how payouts are set up.]",
             "A platform fee you set, refunds, and invoices.",
             "Email notifications for each step.",
-            "Two-factor sign-in, an audit log of every staff action, and data export and erasure for privacy requests.",
+            "Two-factor sign-in, an audit log of staff actions, and data export and erasure for privacy requests.",
             "Public pages for your services and locations, built to be found in search.",
             "A staging and a production environment.",
           ],
