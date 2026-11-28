@@ -43,6 +43,10 @@
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
+  /* On an accent-coloured surface the ring takes the contrasting colour. */
+  .bg-accent :focus-visible {
+    outline-color: var(--accent-fg);
+  }
 }
 
 @layer components {
@@ -65,7 +69,8 @@
     animation: rise 0.6s var(--ease-out) both;
     animation-delay: calc(var(--i, 0) * 80ms);
   }
-  /* Navigation links: the underline grows from the left. Fast, because it is used often. */
+  /* Navigation links: the underline grows from the left. Fast, because it is used often.
+     The link for the section you are in keeps its underline. */
   .nav-link {
     position: relative;
   }
@@ -80,7 +85,8 @@
     transition: transform 180ms var(--ease-out);
   }
   .nav-link:hover::after,
-  .nav-link:focus-visible::after {
+  .nav-link:focus-visible::after,
+  .nav-link[aria-current]::after {
     transform: scaleX(1);
   }
   /* Buttons answer a press at once. */
@@ -93,7 +99,8 @@
   .press:active {
     transform: scale(0.97);
   }
-  /* Cards that lead somewhere lift slightly under the pointer. */
+  /* Cards that lead somewhere lift slightly under the pointer. They carry no scroll
+     animation, so the two transforms never compete. */
   .lift {
     transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out);
   }
@@ -102,10 +109,10 @@
     border-color: var(--accent);
   }
   /* A step of the ladder nudges forward, in the direction the staircase climbs. */
-  .step {
+  .stair-hover {
     transition: transform 220ms var(--ease-out);
   }
-  .step:hover {
+  .stair-hover:hover {
     transform: translateX(6px);
   }
   /* Questions: a plus that turns into a cross, and an answer that settles in. */
@@ -119,7 +126,7 @@
     display: none;
   }
   .faq summary::after {
-    content: "+";
+    content: "+" / "";
     flex: none;
     font-family: var(--font-mono);
     color: var(--muted);
@@ -132,15 +139,26 @@
     animation: settle 240ms var(--ease-out) both;
   }
   /* List styles (see Bullets). */
+  .list-plain,
   .list-check,
   .list-cross {
     display: grid;
     gap: 0.75rem;
   }
+  .list-plain > li,
   .list-check > li,
   .list-cross > li {
     position: relative;
     padding-left: 1.75rem;
+  }
+  .list-plain > li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.6rem;
+    width: 0.375rem;
+    height: 0.375rem;
+    background: var(--accent);
   }
   .list-check > li::before {
     content: "";
@@ -237,7 +255,7 @@
     background: var(--accent);
   }
   .flow-label {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 500;
   }
   .flow > li:not(:last-child)::after {
@@ -283,14 +301,14 @@
   }
   .hub-text {
     fill: var(--fg);
-    font-size: 15px;
+    font-size: 16px;
   }
   .hub-center {
     fill: var(--accent);
   }
   .hub-center-text {
     fill: var(--accent-fg);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
   }
   /* The rule above the three process steps. Drawn left to right on scroll where the
@@ -349,21 +367,13 @@
 
 @keyframes step-in {
   from {
-    opacity: 0.25;
     transform: translateX(-40px);
   }
 }
 
-@keyframes lift-in {
+@keyframes pop {
   from {
-    opacity: 0.25;
-    transform: translateY(28px);
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0.15;
+    scale: 0.35;
   }
 }
 
@@ -393,49 +403,44 @@
 
 /* Motion tied to scrolling. It runs only where the browser supports scroll-driven
    animations and the visitor has not asked for reduced motion; everywhere else the
-   elements are simply in their final place. Each keyframe set only describes the
-   starting state, so nothing depends on the animation to become visible. */
+   elements are simply in their final place. These animations only move, scale or
+   draw; they never fade text, so every word has full contrast at every scroll position
+   and in a full-page capture. Each keyframe set only describes the starting state. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 30%) {
     /* Ladder steps walk in from the left, one after another, as the staircase scrolls in. */
-    .scroll-step {
+    .stair-in {
       animation: step-in linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 30%;
-    }
-    /* Proof cells and other blocks rise into place. */
-    .scroll-rise {
-      animation: lift-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 25%;
     }
     .timeline::before {
       animation: draw linear both;
       animation-timeline: view();
       animation-range: entry 20% cover 45%;
     }
-    /* Diagrams assemble in order as the figure scrolls in: each node, then the line
-       to the next one. The figure is the timeline; --i is the element's position. */
+    /* Diagrams assemble in order as the figure scrolls in: each node grows, then the
+       line to the next one is drawn. Labels stay still. The figure is the timeline; --i is the element's position. */
     .diagram {
       view-timeline-name: --diagram;
     }
     .flow-node,
-    .flow-label,
-    .hub-dot,
-    .hub-text {
-      animation: appear linear both;
+    .hub-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pop linear both;
       animation-timeline: --diagram;
-      animation-range: entry calc(30% + var(--i, 0) * 12%) entry calc(60% + var(--i, 0) * 12%);
+      animation-range: entry calc(5% + var(--i, 0) * 6%) entry calc(25% + var(--i, 0) * 6%);
     }
     .flow > li:not(:last-child)::after {
       animation: grow linear both;
       animation-timeline: --diagram;
-      animation-range: entry calc(45% + var(--i, 0) * 12%) entry calc(75% + var(--i, 0) * 12%);
+      animation-range: entry calc(15% + var(--i, 0) * 6%) entry calc(40% + var(--i, 0) * 6%);
     }
     .hub-line {
       animation: trace linear both;
       animation-timeline: --diagram;
-      animation-range: entry calc(20% + var(--i, 0) * 8%) entry calc(70% + var(--i, 0) * 8%);
+      animation-range: entry calc(5% + var(--i, 0) * 6%) entry calc(45% + var(--i, 0) * 6%);
     }
     .scroll-progress {
       animation: progress linear both;
@@ -445,7 +450,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  ::before,
+  ::after {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;

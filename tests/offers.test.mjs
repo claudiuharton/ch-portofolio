@@ -144,6 +144,20 @@ test("AC11: placeholders are marked on the page and stop a production build", ()
   }
 });
 
+test("Design: every diagram has content, and every in-page link has a section to land on", () => {
+  for (const d of [...offers, ...caseStudies].map((x) => x.diagram)) {
+    assert.ok(d.label, "diagram caption");
+    assert.ok((d.kind === "flow" ? d.steps : [d.center, ...d.spokes]).every((x) => x.trim()) && (d.steps ?? d.spokes).length >= 3, d.label);
+  }
+  for (const [slug, h] of Object.entries(all)) {
+    const ids = [...h.matchAll(/ id="([^"]*)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, `${slug}: duplicate ids`);
+    const anchors = hrefs(h).filter((u) => u.startsWith("#"));
+    assert.ok(anchors.length >= 4, `${slug}: has an "On this page" strip`);
+    for (const a of anchors) assert.ok(a.length > 1 && ids.includes(a.slice(1)), `${slug}: ${a} has no section`);
+  }
+});
+
 test("AC13: no page promises a client result; the only guarantee is on scope and price", () => {
   for (const [slug, h] of Object.entries(all)) {
     const t = text(main(h));

@@ -22,7 +22,18 @@ export async function generateMetadata({ params }: Props) {
   return pageMeta({ title: `${offer.page.heading} · Harton Digital`, description: offer.page.description, path: `/${offer.slug}` });
 }
 
-const SECTIONS = ["Who it is for", "What you receive", "Price and duration", "How it runs", "Matching case study", "What is not included", "Common questions", "Next step"];
+// The eight sections, in order. The headings and the "On this page" links both read
+// from here, so they cannot drift apart.
+const T = {
+  audience: "Who it is for",
+  receive: "What you receive",
+  price: "Price and duration",
+  steps: "How it runs",
+  proof: "Matching case study",
+  excluded: "What is not included",
+  questions: "Common questions",
+  next: "Next step",
+};
 
 export default async function OfferPage({ params }: Props) {
   const { offer: slug } = await params;
@@ -54,23 +65,23 @@ export default async function OfferPage({ params }: Props) {
         <DiagramFigure diagram={offer.diagram} />
       </div>
     </div>
-    <PageNav titles={SECTIONS} />
+    <PageNav titles={Object.values(T)} />
     <div className="container-page pb-16">
       <div className="mt-10 space-y-12">
-        <Section title="Who it is for">
+        <Section title={T.audience}>
           <Bullets items={p.audience} style="cards" />
         </Section>
 
-        <Section title="What you receive">
+        <Section title={T.receive}>
           {p.receive.map((list) => (
             <div key={list.title ?? "all"}>
               {list.title && <h3 className="mt-6 text-lg font-semibold">{list.title}</h3>}
-              <Bullets items={list.items} />
+              <Bullets items={list.items} style="check" />
             </div>
           ))}
         </Section>
 
-        <Section title="Price and duration">
+        <Section title={T.price}>
           {p.price.map((para) => (
             <Para key={para} text={para} />
           ))}
@@ -86,11 +97,11 @@ export default async function OfferPage({ params }: Props) {
           )}
         </Section>
 
-        <Section title="How it runs">
+        <Section title={T.steps}>
           <Bullets items={p.steps} style="steps" />
         </Section>
 
-        <Section title="Matching case study">
+        <Section title={T.proof}>
           <Para text={p.proof} />
           <p className="mt-4">
             <Link className="link" href={`/work/${study.slug}`}>
@@ -99,11 +110,11 @@ export default async function OfferPage({ params }: Props) {
           </p>
         </Section>
 
-        <Section title="What is not included">
+        <Section title={T.excluded}>
           <Bullets items={p.excluded} style="cross" />
         </Section>
 
-        <Section title="Common questions">
+        <Section title={T.questions}>
           <div>
             {p.questions.map(({ q, a }) => (
               <details key={q} className="faq border-b border-line py-4 first:pt-0">
@@ -114,7 +125,7 @@ export default async function OfferPage({ params }: Props) {
           </div>
         </Section>
 
-        <Section title="Next step">
+        <Section title={T.next}>
           <BookButton label={p.cta} />
         </Section>
       </div>

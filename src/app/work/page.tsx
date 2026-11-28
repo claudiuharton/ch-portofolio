@@ -12,7 +12,7 @@ export default function Work() {
   return (
     <div className="container-page py-16">
       <h1 className="rise text-4xl font-semibold">Work you can inspect</h1>
-      <ul className="mt-12 border-t border-line">
+      <ul role="list" className="mt-12 border-t border-line">
         {caseStudies
           .filter((c) => c.published)
           .map((c) => (

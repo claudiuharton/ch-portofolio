@@ -75,10 +75,10 @@ export default function Home() {
       <section className="container-page py-16">
         <h2 className="text-2xl font-semibold">Start small. Commit when you have seen the work.</h2>
         <div className="mt-10 grid gap-4 lg:grid-cols-12">
-          <ol className="grid gap-4 lg:contents">
+          <ol role="list" className="grid gap-4 lg:contents">
             {ladder.map((o, i) => (
-              <li key={o.slug} className={`scroll-step rounded border border-line ${stair[i]}`}>
-                <div className="step p-6 lg:p-8">
+              <li key={o.slug} className={`stair-in rounded border border-line ${stair[i] ?? "bg-surface"}`}>
+                <div className="stair-hover p-6 lg:p-8">
                   <OfferBody offer={o} onAccent={i === 2} />
                 </div>
               </li>
@@ -95,9 +95,9 @@ export default function Home() {
 
       <section className="container-page py-16">
         <h2 className="text-2xl font-semibold">Work you can inspect</h2>
-        <ul className="mt-10 grid gap-4 lg:grid-cols-6">
+        <ul role="list" className="mt-10 grid gap-4 lg:grid-cols-6">
           {caseStudies.map((c, i) => (
-            <li key={c.slug} className={`scroll-rise lift flex min-h-40 flex-col justify-between gap-8 rounded border border-line p-6 ${bento[i]}`}>
+            <li key={c.slug} className={`lift flex min-h-40 flex-col justify-between gap-8 rounded border border-line p-6 ${bento[i % bento.length]}`}>
               <p className="font-mono text-sm text-muted">{offers.find((o) => o.slug === c.offer)!.name}</p>
               <h3 className="text-xl font-semibold">
                 {c.published ? (
@@ -115,7 +115,7 @@ export default function Home() {
 
       <section className="container-page py-16">
         <h2 className="text-2xl font-semibold">How an engagement runs</h2>
-        <ol className="timeline mt-10 grid gap-x-0 gap-y-8 sm:grid-cols-3">
+        <ol role="list" className="timeline mt-10 grid gap-x-0 gap-y-8 sm:grid-cols-3">
           {steps.map(([name, body]) => (
             <li key={name} className="pr-8 pt-5">
               <h3 className="text-xl font-semibold">{name}</h3>
