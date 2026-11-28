@@ -3,28 +3,21 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { builtFile, builtPage, count, header, hrefs, manifest, text } from "./helpers.mjs";
 import { offers } from "../src/content/offers.ts";
 import { caseStudies } from "../src/content/case-studies.ts";
 import { site, pages } from "../src/config/site.ts";
 import { bookingLink } from "../src/lib/booking.ts";
 import tailwind from "../tailwind.config.js";
 
-const ROUTES = ["/", "/about", "/contact", "/privacy"];
+const ROUTES = pages.filter((p) => p.published).map((p) => p.path);
 // Run the suite twice to prove both states of the booking button: once on a build
 // without NEXT_PUBLIC_BOOKING_URL, once with it set for both the build and the tests.
 const BOOKING = process.env.NEXT_PUBLIC_BOOKING_URL;
-const count = (h, re) => [...h.matchAll(re)].length;
-const header = (h) => h.match(/<header[\s\S]*?<\/header>/)[0];
-// Next.js writes each statically generated page to .next/server/app at build time.
-// This layout is internal to Next 16; if an upgrade moves it, this is the one place to change.
-const built = (name) => readFileSync(`.next/server/app/${name}`, "utf8");
-const html = Object.fromEntries(ROUTES.map((r) => [r, built(r === "/" ? "index.html" : `${r.slice(1)}.html`)]));
-const prerendered = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8")).routes;
+const html = Object.fromEntries(ROUTES.map((r) => [r, builtPage(r)]));
+const prerendered = manifest.routes;
 
-const text = (h) => h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
-const hrefs = (h) => [...h.matchAll(/<a[^>]+href="([^"]+)"/g)].map((m) => m[1]);
-
-test("AC1: the four routes are statically generated", () => {
+test("AC1: every published page is statically generated", () => {
   for (const r of ROUTES) assert.ok(prerendered[r], `${r} is not prerendered`);
 });
 
@@ -49,9 +42,9 @@ test("AC3: every page has its own title, description, canonical and Open Graph t
     for (const p of ["og:title", "og:description", "og:image"]) assert.ok(h.includes(`property="${p}"`), `${r} ${p}`);
   }
   assert.equal(titles.size, ROUTES.length, "titles must differ per page");
-  const sitemap = built("sitemap.xml.body");
+  const sitemap = builtFile("sitemap.xml.body");
   for (const r of ROUTES) assert.ok(sitemap.includes(`<loc>${site.url}${r === "/" ? "" : r}</loc>`), `sitemap ${r}`);
-  assert.match(built("robots.txt.body"), /Sitemap: https:\/\/harton\.digital\/sitemap\.xml/);
+  assert.match(builtFile("robots.txt.body"), /Sitemap: https:\/\/harton\.digital\/sitemap\.xml/);
 });
 
 test("AC4: shared layout: logo, navigation without dead links, one primary button, footer", () => {
@@ -105,7 +98,7 @@ test("AC6 + AC16: Home sections in order, fed by the offers and case-study data"
   }
   assert.equal(offers.length, 4);
   for (const o of offers) {
-    assert.deepEqual(Object.keys(o), ["slug", "name", "nav", "price", "duration", "summary", "availability", "published"]);
+    assert.deepEqual(Object.keys(o), ["slug", "name", "nav", "price", "duration", "summary", "availability", "published", "caseStudy", "diagram", "page"]);
     for (const v of Object.values(o)) assert.ok(v !== "", `${o.slug} has no empty field`);
     assert.ok(t.includes(o.duration) && t.includes(o.summary), `Home reads ${o.slug} from the data`);
   }

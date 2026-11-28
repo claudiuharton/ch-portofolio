@@ -2,6 +2,7 @@ import Link from "next/link";
 import { pages } from "@/config/site";
 import { BookButton } from "./book-button";
 import { Company } from "./company";
+import { NavLink } from "./nav-link";
 
 export function Header() {
   return (
@@ -12,9 +13,9 @@ export function Header() {
           {pages
             .filter((p) => p.nav && p.published)
             .map((p) => (
-              <Link key={p.path} href={p.path} className="text-fg no-underline hover:text-accent">
+              <NavLink key={p.path} href={p.path}>
                 {p.label}
-              </Link>
+              </NavLink>
             ))}
           <BookButton />
         </nav>
@@ -25,13 +26,17 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="border-t border-line">
       <div className="container-page flex flex-wrap items-start justify-between gap-6 py-8">
         <Company />
-        <nav aria-label="Footer" className="flex gap-6 text-sm">
-          <Link className="link" href="/privacy">
-            Privacy
-          </Link>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {pages
+            .filter((p) => p.published && p.path !== "/" && !p.path.startsWith("/work/"))
+            .map((p) => (
+              <Link key={p.path} className="link" href={p.path}>
+                {p.label}
+              </Link>
+            ))}
         </nav>
       </div>
     </footer>

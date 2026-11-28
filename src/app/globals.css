@@ -11,6 +11,8 @@
   --line: #d6dde8;
   --accent: #2553a5;
   --accent-fg: #ffffff;
+  --tint: #e6edf9;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,6 +24,7 @@
     --line: #2a3445;
     --accent: #9cb8f1;
     --accent-fg: #0d121a;
+    --tint: #172338;
     color-scheme: dark;
   }
 }
@@ -34,10 +37,15 @@
   h2,
   h3 {
     text-wrap: balance;
+    letter-spacing: -0.02em;
   }
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+  /* On an accent-coloured surface the ring takes the contrasting colour. */
+  .bg-accent :focus-visible {
+    outline-color: var(--accent-fg);
   }
 }
 
@@ -45,11 +53,289 @@
   .container-page {
     @apply mx-auto w-full max-w-page px-5 sm:px-8;
   }
-  .eyebrow {
-    @apply font-mono text-sm uppercase tracking-wider text-muted;
-  }
   .link {
     @apply text-accent underline underline-offset-4 hover:no-underline;
+  }
+  /* Diagonal hatching: marks a slot that is waiting for an image. */
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 11px);
+  }
+  /* Entrance on load (hero only): settles upward. It only moves and never fades or
+     blurs, so the hero is fully readable even if the animation never runs. */
+  .rise {
+    animation: rise 0.6s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  /* Navigation links: the underline grows from the left. Fast, because it is used often.
+     The link for the section you are in keeps its underline. */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -4px 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms var(--ease-out);
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .nav-link[aria-current]::after {
+    transform: scaleX(1);
+  }
+  /* Buttons answer a press at once. */
+  .press {
+    transition: transform 160ms var(--ease-out);
+  }
+  .press:hover {
+    transform: translateY(-1px);
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+  /* Cards that lead somewhere lift slightly under the pointer. They carry no scroll
+     animation, so the two transforms never compete. */
+  .lift {
+    transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out);
+  }
+  .lift:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+  /* A step of the ladder nudges forward, in the direction the staircase climbs. */
+  .stair-hover {
+    transition: transform 220ms var(--ease-out);
+  }
+  .stair-hover:hover {
+    transform: translateX(6px);
+  }
+  /* Questions: a plus that turns into a cross, and an answer that settles in. */
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "+" / "";
+    flex: none;
+    font-family: var(--font-mono);
+    color: var(--muted);
+    transition: transform 200ms var(--ease-out);
+  }
+  .faq[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .faq[open] > :not(summary) {
+    animation: settle 240ms var(--ease-out) both;
+  }
+  /* List styles (see Bullets). */
+  .list-plain,
+  .list-check,
+  .list-cross {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .list-plain > li,
+  .list-check > li,
+  .list-cross > li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .list-plain > li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.6rem;
+    width: 0.375rem;
+    height: 0.375rem;
+    background: var(--accent);
+  }
+  .list-check > li::before {
+    content: "";
+    position: absolute;
+    left: 0.3rem;
+    top: 0.3rem;
+    width: 0.4rem;
+    height: 0.75rem;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .list-cross > li {
+    color: var(--muted);
+  }
+  .list-cross > li::before {
+    content: "";
+    position: absolute;
+    left: 0.1rem;
+    top: 0.75rem;
+    width: 0.8rem;
+    height: 2px;
+    background: var(--muted);
+  }
+  .list-cards {
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 640px) {
+    .list-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .list-cards > li {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--surface);
+    padding: 1rem 1.125rem;
+  }
+  .list-steps {
+    counter-reset: step;
+    display: grid;
+  }
+  .list-steps > li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 1.5rem 3rem;
+  }
+  .list-steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.1rem;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    background: var(--bg);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+  .list-steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    top: 2rem;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .list-steps > li:last-child {
+    padding-bottom: 0;
+  }
+  /* Flow diagram: nodes joined by a line. A column on phones, a row from 640px. */
+  .flow {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .flow > li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+  .flow-node {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid var(--accent);
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .flow-label {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .flow > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(0.4375rem - 1px);
+    top: 1.25rem;
+    height: 1.25rem;
+    width: 2px;
+    background: var(--accent);
+    transform-origin: top;
+  }
+  @media (min-width: 640px) {
+    .flow {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .flow > li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.875rem;
+      padding-right: 1rem;
+    }
+    .flow > li:not(:last-child)::after {
+      left: 0.875rem;
+      right: 0;
+      top: calc(0.4375rem - 1px);
+      width: auto;
+      height: 2px;
+      transform-origin: left;
+    }
+  }
+  /* Hub diagram (SVG). */
+  .hub-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 1;
+  }
+  .hub-dot {
+    fill: var(--accent);
+  }
+  .hub-text {
+    fill: var(--fg);
+    font-size: 16px;
+  }
+  .hub-center {
+    fill: var(--accent);
+  }
+  .hub-center-text {
+    fill: var(--accent-fg);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  /* The rule above the three process steps. Drawn left to right on scroll where the
+     browser supports it (see below); otherwise it is simply there. */
+  .timeline {
+    position: relative;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--fg);
+    transform-origin: left;
+  }
+  /* Reading progress: a thin accent line across the top of the window. Hidden unless
+     the browser can tie it to the scroll position. */
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 40;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+  /* A note to the owner left in the copy. Shown on previews; a production build refuses them. */
+  .placeholder {
+    @apply rounded bg-accent px-1 font-mono text-sm text-accent-fg;
   }
   /* The logo is a single-colour PNG, used as a mask so it takes the theme's accent. */
   .logo {
@@ -61,8 +347,107 @@
   }
 }
 
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes step-in {
+  from {
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.35;
+  }
+}
+
+@keyframes grow {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Motion tied to scrolling. It runs only where the browser supports scroll-driven
+   animations and the visitor has not asked for reduced motion; everywhere else the
+   elements are simply in their final place. These animations only move, scale or
+   draw; they never fade text, so every word has full contrast at every scroll position
+   and in a full-page capture. Each keyframe set only describes the starting state. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 30%) {
+    /* Ladder steps walk in from the left, one after another, as the staircase scrolls in. */
+    .stair-in {
+      animation: step-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .timeline::before {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+    /* Diagrams assemble in order as the figure scrolls in: each node grows, then the
+       line to the next one is drawn. Labels stay still. The figure is the timeline; --i is the element's position. */
+    .diagram {
+      view-timeline-name: --diagram;
+    }
+    .flow-node,
+    .hub-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pop linear both;
+      animation-timeline: --diagram;
+      animation-range: entry calc(5% + var(--i, 0) * 6%) entry calc(25% + var(--i, 0) * 6%);
+    }
+    .flow > li:not(:last-child)::after {
+      animation: grow linear both;
+      animation-timeline: --diagram;
+      animation-range: entry calc(15% + var(--i, 0) * 6%) entry calc(40% + var(--i, 0) * 6%);
+    }
+    .hub-line {
+      animation: trace linear both;
+      animation-timeline: --diagram;
+      animation-range: entry calc(5% + var(--i, 0) * 6%) entry calc(45% + var(--i, 0) * 6%);
+    }
+    .scroll-progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  ::before,
+  ::after {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
