@@ -66,7 +66,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "How it was built",
         items: [
-          "Four roles: customer, mechanic, admin and finance. Refund approval and payment capture belong to finance alone, so no single admin account can move money.",
+          "Four roles: customer, mechanic, admin and finance. Refund approval belongs to finance alone. Payment is captured by the mechanic who finishes the job or by finance, so no admin account can move money.",
           "Every staff action is written to an audit log that the database refuses to edit or delete.",
           "Two-factor sign-in, and data export and erasure for privacy requests.",
           "Job status can only move along allowed transitions. Rules about money are enforced in the database as well as in the code.",
@@ -79,7 +79,7 @@ export const caseStudies: CaseStudy[] = [
         items: [
           "4 roles",
           "29 data models",
-          "67 database migrations",
+          "69 database migrations",
           "12 scheduled jobs",
           "About 150 recorded architecture decisions",
           "Built on Next.js, TypeScript, Postgres and Stripe Connect",
@@ -103,7 +103,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ngo-operations-suite",
-    diagram: { kind: "hub", label: "One sign-in for every app", center: "Sign-in provider", spokes: ["Recruitment", "Coaching", "Weekly meetings", "Events", "Link shortener", "Message gateway", "Portal", "Video library"] },
+    diagram: { kind: "hub", label: "One sign-in for every app", center: "Sign-in provider", spokes: ["Recruitment", "Coaching", "Weekly meetings", "Events", "Link shortener", "Volunteers", "Portal", "Video library"] },
     title: "Ten apps, one sign-in",
     offer: "build",
     published: true,
@@ -256,8 +256,8 @@ export const caseStudies: CaseStudy[] = [
         heading: "In practice",
         note: "[CHECK: confirm or remove these figures.]",
         items: [
-          "The marketplace engine: about 1,100 commits between July and November 2026.",
-          "The receipts ledger: more than 60 merged pull requests in November 2026.",
+          "The marketplace engine: about 380 commits on the main branch between July and November 2026, from about 350 merged pull requests.",
+          "The receipts ledger: 60 merged pull requests in October and November 2026.",
         ],
       },
     ],
