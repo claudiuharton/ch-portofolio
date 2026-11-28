@@ -98,7 +98,7 @@ test("AC6 + AC16: Home sections in order, fed by the offers and case-study data"
   }
   assert.equal(offers.length, 4);
   for (const o of offers) {
-    assert.deepEqual(Object.keys(o), ["slug", "name", "nav", "price", "duration", "summary", "availability", "published", "caseStudy", "page"]);
+    assert.deepEqual(Object.keys(o), ["slug", "name", "nav", "price", "duration", "summary", "availability", "published", "caseStudy", "diagram", "page"]);
     for (const v of Object.values(o)) assert.ok(v !== "", `${o.slug} has no empty field`);
     assert.ok(t.includes(o.duration) && t.includes(o.summary), `Home reads ${o.slug} from the data`);
   }

@@ -131,6 +131,168 @@
   .faq[open] > :not(summary) {
     animation: settle 240ms var(--ease-out) both;
   }
+  /* List styles (see Bullets). */
+  .list-check,
+  .list-cross {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .list-check > li,
+  .list-cross > li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .list-check > li::before {
+    content: "";
+    position: absolute;
+    left: 0.3rem;
+    top: 0.3rem;
+    width: 0.4rem;
+    height: 0.75rem;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .list-cross > li {
+    color: var(--muted);
+  }
+  .list-cross > li::before {
+    content: "";
+    position: absolute;
+    left: 0.1rem;
+    top: 0.75rem;
+    width: 0.8rem;
+    height: 2px;
+    background: var(--muted);
+  }
+  .list-cards {
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 640px) {
+    .list-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .list-cards > li {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--surface);
+    padding: 1rem 1.125rem;
+  }
+  .list-steps {
+    counter-reset: step;
+    display: grid;
+  }
+  .list-steps > li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 1.5rem 3rem;
+  }
+  .list-steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.1rem;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    background: var(--bg);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+  .list-steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    top: 2rem;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .list-steps > li:last-child {
+    padding-bottom: 0;
+  }
+  /* Flow diagram: nodes joined by a line. A column on phones, a row from 640px. */
+  .flow {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .flow > li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+  .flow-node {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid var(--accent);
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .flow-label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .flow > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(0.4375rem - 1px);
+    top: 1.25rem;
+    height: 1.25rem;
+    width: 2px;
+    background: var(--accent);
+    transform-origin: top;
+  }
+  @media (min-width: 640px) {
+    .flow {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .flow > li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.875rem;
+      padding-right: 1rem;
+    }
+    .flow > li:not(:last-child)::after {
+      left: 0.875rem;
+      right: 0;
+      top: calc(0.4375rem - 1px);
+      width: auto;
+      height: 2px;
+      transform-origin: left;
+    }
+  }
+  /* Hub diagram (SVG). */
+  .hub-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 1;
+  }
+  .hub-dot {
+    fill: var(--accent);
+  }
+  .hub-text {
+    fill: var(--fg);
+    font-size: 15px;
+  }
+  .hub-center {
+    fill: var(--accent);
+  }
+  .hub-center-text {
+    fill: var(--accent-fg);
+    font-size: 15px;
+    font-weight: 600;
+  }
   /* The rule above the three process steps. Drawn left to right on scroll where the
      browser supports it (see below); otherwise it is simply there. */
   .timeline {
@@ -199,6 +361,24 @@
   }
 }
 
+@keyframes appear {
+  from {
+    opacity: 0.15;
+  }
+}
+
+@keyframes grow {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 @keyframes draw {
   from {
     transform: scaleX(0);
@@ -233,6 +413,29 @@
       animation: draw linear both;
       animation-timeline: view();
       animation-range: entry 20% cover 45%;
+    }
+    /* Diagrams assemble in order as the figure scrolls in: each node, then the line
+       to the next one. The figure is the timeline; --i is the element's position. */
+    .diagram {
+      view-timeline-name: --diagram;
+    }
+    .flow-node,
+    .flow-label,
+    .hub-dot,
+    .hub-text {
+      animation: appear linear both;
+      animation-timeline: --diagram;
+      animation-range: entry calc(30% + var(--i, 0) * 12%) entry calc(60% + var(--i, 0) * 12%);
+    }
+    .flow > li:not(:last-child)::after {
+      animation: grow linear both;
+      animation-timeline: --diagram;
+      animation-range: entry calc(45% + var(--i, 0) * 12%) entry calc(75% + var(--i, 0) * 12%);
+    }
+    .hub-line {
+      animation: trace linear both;
+      animation-timeline: --diagram;
+      animation-range: entry calc(20% + var(--i, 0) * 8%) entry calc(70% + var(--i, 0) * 8%);
     }
     .scroll-progress {
       animation: progress linear both;

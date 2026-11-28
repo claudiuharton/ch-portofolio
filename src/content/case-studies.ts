@@ -1,5 +1,6 @@
 // tests load this file directly with node, which cannot resolve the "@/" alias:
 // keep imports here relative, with the .ts extension.
+import type { Diagram } from "./diagram.ts";
 import type { Offer } from "./offers.ts";
 
 // Case studies, one per offer, with all the copy of each page under /work/<slug>.
@@ -25,6 +26,7 @@ export type CaseStudy = {
   published: boolean;
   description: string;
   summary: string;
+  diagram: Diagram;
   blocks: Block[];
   media: Media[];
   afterMedia?: Block[];
@@ -34,6 +36,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "marketplace-engine",
+    diagram: { kind: "hub", label: "Four roles, one platform", center: "The platform", spokes: ["Customer", "Mechanic", "Admin", "Finance"] },
     title: "A marketplace engine with payouts",
     offer: "marketplace",
     published: true,
@@ -100,6 +103,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ngo-operations-suite",
+    diagram: { kind: "hub", label: "One sign-in for every app", center: "Sign-in provider", spokes: ["Recruitment", "Coaching", "Weekly meetings", "Events", "Link shortener", "Message gateway", "Portal", "Video library"] },
     title: "Ten apps, one sign-in",
     offer: "build",
     published: true,
@@ -154,6 +158,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "receipts-ledger",
+    diagram: { kind: "hub", label: "Six ways in, one ledger", center: "The ledger", spokes: ["File upload", "Phone scanning app", "Email", "e-Factura", "Cloud drive folder", "Bank feeds"] },
     title: "Receipts read by AI, checked by a person",
     offer: "audit",
     published: true,
@@ -211,6 +216,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "delivery-pipeline",
+    diagram: { kind: "flow", label: "The pipeline, start to finish", steps: ["Spec", "Precedent", "Build", "Gates", "Review panel", "Ship"] },
     title: "From spec to deploy",
     offer: "workshop",
     published: true,

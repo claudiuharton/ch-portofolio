@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { BookButton } from "@/components/book-button";
 import { Bullets, Copy, Para, Section } from "@/components/copy";
+import { DiagramFigure } from "@/components/diagram";
+import { PageNav } from "@/components/page-nav";
 import { caseStudies } from "@/content/case-studies";
 import { offers } from "@/content/offers";
 import { pageMeta } from "@/lib/meta";
@@ -20,13 +22,16 @@ export async function generateMetadata({ params }: Props) {
   return pageMeta({ title: `${offer.page.heading} · Harton Digital`, description: offer.page.description, path: `/${offer.slug}` });
 }
 
+const SECTIONS = ["Who it is for", "What you receive", "Price and duration", "How it runs", "Matching case study", "What is not included", "Common questions", "Next step"];
+
 export default async function OfferPage({ params }: Props) {
   const { offer: slug } = await params;
   const offer = offers.find((o) => o.slug === slug)!;
   const p = offer.page;
   const study = caseStudies.find((c) => c.slug === offer.caseStudy)!;
   return (
-    <div className="container-page py-16">
+    <>
+    <div className="container-page pt-16">
       <div className="grid items-end gap-x-12 gap-y-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <h1 className="rise max-w-[18ch] text-4xl font-semibold">{p.heading}</h1>
@@ -45,9 +50,15 @@ export default async function OfferPage({ params }: Props) {
         </dl>
       </div>
 
-      <div className="mt-16 space-y-10">
+      <div className="mt-12">
+        <DiagramFigure diagram={offer.diagram} />
+      </div>
+    </div>
+    <PageNav titles={SECTIONS} />
+    <div className="container-page pb-16">
+      <div className="mt-10 space-y-12">
         <Section title="Who it is for">
-          <Bullets items={p.audience} />
+          <Bullets items={p.audience} style="cards" />
         </Section>
 
         <Section title="What you receive">
@@ -76,7 +87,7 @@ export default async function OfferPage({ params }: Props) {
         </Section>
 
         <Section title="How it runs">
-          <Bullets items={p.steps} ordered />
+          <Bullets items={p.steps} style="steps" />
         </Section>
 
         <Section title="Matching case study">
@@ -89,7 +100,7 @@ export default async function OfferPage({ params }: Props) {
         </Section>
 
         <Section title="What is not included">
-          <Bullets items={p.excluded} />
+          <Bullets items={p.excluded} style="cross" />
         </Section>
 
         <Section title="Common questions">
@@ -108,5 +119,6 @@ export default async function OfferPage({ params }: Props) {
         </Section>
       </div>
     </div>
+    </>
   );
 }

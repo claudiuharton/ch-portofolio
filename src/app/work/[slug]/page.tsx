@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Bullets, Copy, Para, Section } from "@/components/copy";
+import { DiagramFigure } from "@/components/diagram";
+import { PageNav } from "@/components/page-nav";
 import type { Block } from "@/content/case-studies";
 import { caseStudies } from "@/content/case-studies";
 import { offers } from "@/content/offers";
@@ -28,7 +30,7 @@ function BlockSection({ block }: { block: Block }) {
       {block.text?.map((para) => (
         <Para key={para} text={para} />
       ))}
-      {block.items && <Bullets items={block.items} ordered={block.ordered} />}
+      {block.items && <Bullets items={block.items} style={block.ordered ? "steps" : "check"} />}
       {block.after?.map((para) => (
         <Para key={para} text={para} />
       ))}
@@ -41,12 +43,24 @@ export default async function CaseStudyPage({ params }: Props) {
   const study = caseStudies.find((c) => c.slug === slug)!;
   const offer = offers.find((o) => o.slug === study.offer)!;
   return (
-    <div className="container-page py-16">
-      <p className="rise font-mono text-sm text-muted">Case study</p>
+    <>
+    <div className="container-page pt-16">
+      <p className="rise text-sm text-muted">
+        <Link className="link" href="/work">
+          Work
+        </Link>{" "}
+        / Case study
+      </p>
       <h1 className="rise mt-3 max-w-[20ch] text-4xl font-semibold">{study.title}</h1>
       <Para text={study.summary} className="rise mt-6 max-w-prose text-lg text-muted" />
 
-      <div className="mt-16 space-y-10">
+      <div className="mt-12">
+        <DiagramFigure diagram={study.diagram} />
+      </div>
+    </div>
+    <PageNav titles={[...study.blocks, ...(study.afterMedia ?? [])].map((b) => b.heading).concat("What this means for you")} />
+    <div className="container-page pb-16">
+      <div className="mt-10 space-y-12">
         {study.blocks.map((block) => (
           <BlockSection key={block.heading} block={block} />
         ))}
@@ -79,7 +93,22 @@ export default async function CaseStudyPage({ params }: Props) {
             </Link>
           </p>
         </Section>
+        <nav aria-label="More case studies" className="border-t border-line pt-8">
+          <p className="text-sm text-muted">More work</p>
+          <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
+            {caseStudies
+              .filter((c) => c.published && c.slug !== study.slug)
+              .map((c) => (
+                <li key={c.slug}>
+                  <Link className="link" href={`/work/${c.slug}`}>
+                    {c.title}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </nav>
       </div>
     </div>
+    </>
   );
 }

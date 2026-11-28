@@ -2,6 +2,8 @@
 // short fields; src/app/[offer]/page.tsx renders `page`. Text in square brackets, such
 // as [CHECK: …], is a placeholder for the owner: it shows marked on previews and stops
 // a production build (src/lib/placeholders.ts).
+import type { Diagram } from "./diagram.ts";
+
 export type List = { title?: string; items: string[] };
 
 export type OfferPage = {
@@ -30,6 +32,7 @@ export type Offer = {
   availability: string;
   published: boolean;
   caseStudy: "marketplace-engine" | "ngo-operations-suite" | "receipts-ledger" | "delivery-pipeline";
+  diagram: Diagram;
   page: OfferPage;
 };
 
@@ -44,6 +47,7 @@ export const offers: Offer[] = [
     availability: "[AVAILABILITY: next audit start date]",
     published: true,
     caseStudy: "receipts-ledger",
+    diagram: { kind: "hub", label: "What the audit report covers", center: "Your product", spokes: ["Architecture", "Security", "Tests", "Dependencies", "Release process", "Readiness for AI tooling"] },
     page: {
       heading: "Code and delivery audit",
       description:
@@ -124,6 +128,7 @@ export const offers: Offer[] = [
     availability: "[AVAILABILITY: next build start date]",
     published: true,
     caseStudy: "ngo-operations-suite",
+    diagram: { kind: "flow", label: "How a build runs", steps: ["Written scope", "Failing test", "Code", "Weekly demo", "Launch", "30 days of fixes"] },
     page: {
       heading: "Fixed-price build",
       description:
@@ -207,6 +212,7 @@ export const offers: Offer[] = [
     availability: "[AVAILABILITY: next marketplace start date]",
     published: true,
     caseStudy: "marketplace-engine",
+    diagram: { kind: "flow", label: "The job flow you get", steps: ["Request", "Quote", "Accept", "Provider takes the job", "Card held", "Payment and payout"] },
     page: {
       heading: "Service marketplace build",
       description:
@@ -300,6 +306,7 @@ export const offers: Offer[] = [
     availability: "[AVAILABILITY: next free workshop dates]",
     published: true,
     caseStudy: "delivery-pipeline",
+    diagram: { kind: "flow", label: "What the team practises", steps: ["Spec", "Precedent", "Tests first", "Gates", "Review", "Pull request"] },
     page: {
       heading: "On-site AI delivery workshop",
       description:
