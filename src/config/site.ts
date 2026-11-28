@@ -17,14 +17,13 @@ export const site = {
 } as const;
 
 // Every page of the site. Navigation and the sitemap are built from this list, so a
-// page appears in them only once it is published. Spec 02 publishes the offer pages
-// and adds /work.
+// page appears in them only once it is published.
 export type Page = { path: string; label: string; nav: boolean; published: boolean };
 
 export const pages: Page[] = [
   { path: "/", label: "Home", nav: false, published: true },
   ...offers.map((o) => ({ path: `/${o.slug}`, label: o.nav, nav: true, published: o.published })),
-  { path: "/work", label: "Work", nav: true, published: false },
+  { path: "/work", label: "Work", nav: true, published: true },
   ...caseStudies.map((c) => ({ path: `/work/${c.slug}`, label: c.title, nav: false, published: c.published })),
   { path: "/about", label: "About", nav: true, published: true },
   { path: "/contact", label: "Contact", nav: false, published: true },

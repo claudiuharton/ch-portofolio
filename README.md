@@ -9,15 +9,16 @@ yarn install
 yarn dev        # http://localhost:3000
 yarn build      # production build
 yarn lint
-yarn test       # builds, then checks the built pages against the acceptance criteria
+yarn test       # checks a production build refuses placeholders, builds, then checks the built pages
 ```
 
 ## Where things live
 
 - `src/config/site.ts`: company identification, email, links, and the list of pages that feeds the navigation and the sitemap. The bracketed company values are placeholders to replace before launch.
-- `src/content/offers.ts`, `src/content/case-studies.ts`: the offers and case studies. Home reads both. Setting `published: true` on an entry links it and adds its page to the navigation.
+- `src/content/offers.ts`, `src/content/case-studies.ts`: the offers and case studies, with all the copy of their pages (`/audit`, `/work/…`). Home reads both. `published: true` links an entry and adds its page to the navigation.
+- Text in square brackets such as `[CHECK: …]` is a placeholder for the owner. It shows marked on previews, and a production build fails until every one is resolved (`src/lib/placeholders.ts`).
 - The tests load `src/config/site.ts`, `src/content/*.ts` and `src/lib/booking.ts` directly with Node. Keep imports in those files relative, with the `.ts` extension, and free of `next/*` and `.tsx` imports.
-- `src/app/`: one folder per page. Page copy is in each `page.tsx`.
+- `src/app/`: one folder per page; `[offer]` and `work/[slug]` are the two templates.
 - `src/app/globals.css`: colour tokens for the light and dark themes. `tailwind.config.js`: type scale, radii and fonts.
 - `public/brand/logo.png`: the logo, drawn in the accent colour through a CSS mask.
 

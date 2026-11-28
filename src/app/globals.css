@@ -51,6 +51,10 @@
   .link {
     @apply text-accent underline underline-offset-4 hover:no-underline;
   }
+  /* A note to the owner left in the copy. Shown on previews; a production build refuses them. */
+  .placeholder {
+    @apply rounded bg-accent px-1 font-mono text-sm text-accent-fg;
+  }
   /* The logo is a single-colour PNG, used as a mask so it takes the theme's accent. */
   .logo {
     display: block;

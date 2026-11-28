@@ -36,7 +36,7 @@ export default function About() {
           </p>
 
           <h2 className="mt-10 text-xl font-semibold">Capacity</h2>
-          <p className="mt-4">I take a limited number of engagements. Ask for the next start date when you book a call.</p>
+          <p className="mt-4">I take a limited number of engagements. Current availability is shown on each offer page.</p>
 
           <p className="mt-10 flex flex-wrap gap-6">
             <a className="link" href={site.links.linkedin}>
