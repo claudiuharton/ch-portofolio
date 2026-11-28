@@ -1,69 +1,30 @@
-# React + TypeScript + Vite
+# harton.digital
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The sales site of Harton Digital: what the company offers, proof of the work, and one action on every page, booking a call about a paid audit. Built with Next.js (App Router); every page is generated at build time.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+yarn install
+yarn dev        # http://localhost:3000
+yarn build      # production build
+yarn lint
+yarn test       # builds, then checks the built pages against the acceptance criteria
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Where things live
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `src/config/site.ts`: company identification, email, links, and the list of pages that feeds the navigation and the sitemap. The bracketed company values are placeholders to replace before launch.
+- `src/content/offers.ts`, `src/content/case-studies.ts`: the offers and case studies. Home reads both. Setting `published: true` on an entry links it and adds its page to the navigation.
+- The tests load `src/config/site.ts`, `src/content/*.ts` and `src/lib/booking.ts` directly with Node. Keep imports in those files relative, with the `.ts` extension, and free of `next/*` and `.tsx` imports.
+- `src/app/`: one folder per page. Page copy is in each `page.tsx`.
+- `src/app/globals.css`: colour tokens for the light and dark themes. `tailwind.config.js`: type scale, radii and fonts.
+- `public/brand/logo.png`: the logo, drawn in the accent colour through a CSS mask.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Configuration
+
+- `NEXT_PUBLIC_BOOKING_URL`: the calendar booking link behind "Book an audit call". It must start with `https://`; otherwise the button goes to `/contact`. The value is read at build time, so redeploy after changing it in Vercel.
+
+## Deploys
+
+Vercel builds every push. A branch or pull request gets a preview URL; a push to `main` is the production release at harton.digital. Vercel Web Analytics must be switched on in the Vercel project for page statistics to be recorded.
